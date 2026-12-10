@@ -37,6 +37,18 @@
 @font-face { font-family:'Playfair Display'; font-style:italic; font-weight:400; font-display:swap; src:url('fonts/playfair-display-latin-400-italic.woff2') format('woff2'); }
 @font-face { font-family:'Playfair Display'; font-style:normal; font-weight:700; font-display:swap; src:url('fonts/playfair-display-latin-700-normal.woff2') format('woff2'); }
 
+
+/* === FONT FALLBACK (metriche allineate a Lato / Playfair Display) ===
+   Quando il font web non e ancora arrivato, il browser usa il font locale
+   con le stesse metriche verticali: il testo non si sposta quando il font
+   web si carica (meno CLS). Nessun cambiamento visivo a caricamento ultimato. */
+@font-face { font-family: 'Lato-fallback'; font-style: normal; font-weight: 300; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Roboto'), local('Noto Sans'), local('Liberation Sans'); ascent-override: 98.7%; descent-override: 21.3%; line-gap-override: 0%; size-adjust: 97.4%; }
+@font-face { font-family: 'Lato-fallback'; font-style: normal; font-weight: 400; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Roboto'), local('Noto Sans'), local('Liberation Sans'); ascent-override: 98.7%; descent-override: 21.3%; line-gap-override: 0%; size-adjust: 99.4%; }
+@font-face { font-family: 'Lato-fallback'; font-style: normal; font-weight: 700; src: local('Arial'), local('Helvetica Neue'), local('Helvetica'), local('Roboto'), local('Noto Sans'), local('Liberation Sans'); ascent-override: 98.7%; descent-override: 21.3%; line-gap-override: 0%; size-adjust: 96.5%; }
+@font-face { font-family: 'Playfair-fallback'; font-style: normal; font-weight: 400; src: local('Georgia'), local('Times New Roman'), local('Times'), local('Noto Serif'), local('Liberation Serif'); ascent-override: 108.2%; descent-override: 25.1%; line-gap-override: 0%; size-adjust: 101.1%; }
+@font-face { font-family: 'Playfair-fallback'; font-style: italic; font-weight: 400; src: local('Georgia'), local('Times New Roman'), local('Times'), local('Noto Serif'), local('Liberation Serif'); ascent-override: 108.2%; descent-override: 25.1%; line-gap-override: 0%; size-adjust: 101.1%; }
+@font-face { font-family: 'Playfair-fallback'; font-style: normal; font-weight: 700; src: local('Georgia'), local('Times New Roman'), local('Times'), local('Noto Serif'), local('Liberation Serif'); ascent-override: 108.2%; descent-override: 25.1%; line-gap-override: 0%; size-adjust: 100.9%; }
+
 :root {
   --green: #3a6b35;
   --green-light: #5a8f52;
@@ -57,13 +69,13 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  font-family: 'Lato', sans-serif;
+  font-family: 'Lato', 'Lato-fallback', sans-serif;
   color: var(--text);
   background: var(--cream);
   line-height: 1.75;
 }
 
-h1, h2, h3 { font-family: 'Playfair Display', serif; }
+h1, h2, h3 { font-family: 'Playfair Display', 'Playfair-fallback', serif; }
 
 /* === LANGUAGE BAR === */
 .lang-bar {
@@ -83,7 +95,7 @@ h1, h2, h3 { font-family: 'Playfair Display', serif; }
   border-radius: 20px;
   cursor: pointer;
   font-size: 13px;
-  font-family: 'Lato', sans-serif;
+  font-family: 'Lato', 'Lato-fallback', sans-serif;
   transition: all 0.2s;
 }
 .lang-bar button.active,
@@ -169,7 +181,7 @@ nav {
   text-decoration: none;
   font-size: 15px;
   font-weight: 700;
-  font-family: 'Lato', sans-serif;
+  font-family: 'Lato', 'Lato-fallback', sans-serif;
   transition: all 0.3s;
   box-shadow: 0 4px 20px rgba(200,150,62,0.35);
   margin: 6px;
@@ -298,7 +310,7 @@ footer strong { color: white; }
   padding: 14px 22px;
   font-size: 15px;
   font-weight: 700;
-  font-family: 'Lato', sans-serif;
+  font-family: 'Lato', 'Lato-fallback', sans-serif;
   cursor: pointer;
   box-shadow: 0 4px 20px rgba(37,211,102,0.5);
   display: flex;
@@ -317,9 +329,15 @@ footer strong { color: white; }
 
 /* === LANG SYSTEM === */
 [data-lang] { display: none; }
-[data-lang].active { display: block; }
+html[lang="it"] [data-lang="it"] { display: block; }
+html[lang="en"] [data-lang="en"] { display: block; }
+html[lang="de"] [data-lang="de"] { display: block; }
+html[lang="fr"] [data-lang="fr"] { display: block; }
 .il { display: none; }
-.il.active { display: inline; }
+html[lang="it"] [data-li="it"] { display: inline; }
+html[lang="en"] [data-li="en"] { display: inline; }
+html[lang="de"] [data-li="de"] { display: inline; }
+html[lang="fr"] [data-li="fr"] { display: inline; }
 
 /* === GALLERY === */
 .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }

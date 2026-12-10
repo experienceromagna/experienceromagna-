@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-langs="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,6 +59,13 @@
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="../images/logo-round.svg">
+<link rel="preload" href="../fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Scelta della lingua prima della prima visualizzazione: evita lo spostamento dei testi quando lang.js applica la lingua del browser. Stessa logica di initLang() in lang.js. */
+(function(){var s=['it','en','de','fr'];var o=document.documentElement.getAttribute('data-langs');var g=o?o.split(' '):s;var l;if(g.length===1){l=g[0];}else{var v=null;try{v=localStorage.getItem('er_lang');}catch(e){}var b=(navigator.language||'en').substring(0,2).toLowerCase();l=s.indexOf(v)>-1?v:(s.indexOf(b)>-1?b:'en');}if(s.indexOf(l)>-1){document.documentElement.lang=l;}})();
+</script>
 <link rel="stylesheet" href="../style.css">
 <style>
 /* === HERO === */
@@ -150,14 +157,14 @@
 
 /* === QUOTE === */
 .quote-section { background: var(--earth); color: white; text-align: center; padding: 70px 20px; }
-.quote-section blockquote { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.4rem, 3.5vw, 2.2rem); max-width: 720px; margin: 0 auto 16px; line-height: 1.5; }
+.quote-section blockquote { font-family: 'Playfair Display', 'Playfair-fallback', serif; font-style: italic; font-size: clamp(1.4rem, 3.5vw, 2.2rem); max-width: 720px; margin: 0 auto 16px; line-height: 1.5; }
 .quote-section cite { opacity: 0.8; font-size: 1rem; }
 
 /* === STEPS === */
 .steps { background: white; }
 .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
 .step { text-align: center; padding: 28px 16px; }
-.step-num { width: 52px; height: 52px; background: var(--gold); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; margin: 0 auto 14px; font-family: 'Playfair Display', serif; }
+.step-num { width: 52px; height: 52px; background: var(--gold); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; margin: 0 auto 14px; font-family: 'Playfair Display', 'Playfair-fallback', serif; }
 .step h3 { color: var(--green-dark); font-size: 1.05rem; margin-bottom: 8px; }
 .step p { color: var(--text-light); font-size: 0.92rem; }
 
@@ -169,6 +176,7 @@
 /* === RESPONSIVE === */
 @media (max-width: 768px) {
   .intro-grid { grid-template-columns: 1fr; }
+  .hero-bg { background-image: url('../images/stellainbraccio2-800w.jpeg'); }
 }
 </style>
 </head>
@@ -317,7 +325,7 @@
 
       <div class="animal-card">
         <!-- FOTO: happy.png → Happy primo piano -->
-        <div class="animal-card-img"><img src="../images/happy.png" width="262" height="336" alt="Happy cane bianco mascotte Experience Romagna Valle del Sorsa" loading="lazy"></div>
+        <div class="animal-card-img"><img src="../images/happy.jpeg" width="262" height="336" alt="Happy cane bianco mascotte Experience Romagna Valle del Sorsa" loading="lazy"></div>
         <div class="animal-card-body">
           <h3>🐶 Happy</h3>
           
@@ -449,14 +457,14 @@
     </div>
     <div class="gallery-grid">
       <!-- FOTO GALLERY: modifica i nomi dei file per cambiare le immagini -->
-      <img src="../images/trekkingtramontocani3.jpeg" width="1200" height="1600" alt="Happy e Stella al tramonto sui calanchi Valle del Sorsa Cesena" loading="lazy">
-      <img src="../images/cappelletti.png" width="477" height="411" alt="Cappelletti romagnoli fatti a mano" loading="lazy">
-      <img src="../images/trekking_estate.jpeg" width="1200" height="1600" alt="Gruppo trekking Valle del Sorsa Romagna" loading="lazy">
-      <img src="../images/vendemmia.png" width="556" height="411" alt="Vendemmia Sangiovese Romagna Valle del Sorsa" loading="lazy">
-      <img src="../images/ortoautunno2.jpeg" width="1200" height="1600" alt="Verdure biologiche orto Valle del Sorsa" loading="lazy">
-      <img src="../images/cartelli.png" width="264" height="307" alt="Cartello LuogoRaro Cesena Romagna" loading="lazy">
-      <img src="../images/sfoglia.png" width="264" height="310" alt="Sfoglia matterello pasta fresca Romagna" loading="lazy">
-      <img src="../images/cucina.png" width="264" height="310" alt="Cucina romagnola cooking class" loading="lazy">
+      <img src="../images/trekkingtramontocani3.jpeg" width="900" height="1200" alt="Happy e Stella al tramonto sui calanchi Valle del Sorsa Cesena" loading="lazy">
+      <img src="../images/cappelletti.jpeg" width="477" height="411" alt="Cappelletti romagnoli fatti a mano" loading="lazy">
+      <img src="../images/trekking_estate.jpeg" width="900" height="1200" alt="Gruppo trekking Valle del Sorsa Romagna" loading="lazy">
+      <img src="../images/vendemmia.jpeg" width="556" height="411" alt="Vendemmia Sangiovese Romagna Valle del Sorsa" loading="lazy">
+      <img src="../images/ortoautunno2.jpeg" width="900" height="1200" alt="Verdure biologiche orto Valle del Sorsa" loading="lazy">
+      <img src="../images/cartelli.jpeg" width="264" height="307" alt="Cartello LuogoRaro Cesena Romagna" loading="lazy">
+      <img src="../images/sfoglia.jpeg" width="264" height="310" alt="Sfoglia matterello pasta fresca Romagna" loading="lazy">
+      <img src="../images/cucina.jpeg" width="264" height="310" alt="Cucina romagnola cooking class" loading="lazy">
     </div>
   </div>
 </section>
