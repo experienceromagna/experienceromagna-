@@ -46,10 +46,24 @@ const LANG_CONFIG = {
       de: 'Datenschutz & Cookie-Richtlinie | Experience Romagna',
       fr: 'Politique de Confidentialité & Cookies | Experience Romagna',
     },
+  },
+  descriptions: {
+    index: { it: 'Esperienze autentiche e gratuite nella Valle del Sorsa: trekking, vendemmia, cucina romagnola, orto biologico. Progetto gratuito di Peace and Good People ODV. A due passi da Cesenatico.', en: 'Esperienze autentiche e gratuite nella Valle del Sorsa: trekking, vendemmia, cucina romagnola, orto biologico. Progetto gratuito di Peace and Good People ODV. A due passi da Cesenatico.', de: 'Esperienze autentiche e gratuite nella Valle del Sorsa: trekking, vendemmia, cucina romagnola, orto biologico. Progetto gratuito di Peace and Good People ODV. A due passi da Cesenatico.', fr: 'Esperienze autentiche e gratuite nella Valle del Sorsa: trekking, vendemmia, cucina romagnola, orto biologico. Progetto gratuito di Peace and Good People ODV. A due passi da Cesenatico.' },
+    percorsi: { it: 'Tutti i percorsi gratuiti nella Valle del Sorsa: trekking 30min/1h/2h nei calanchi, vigneto Sangiovese, oliveto, cucina romagnola, orto bio, trattore, chiese di Tessello e LuogoRaro. Adatti a tutte le età.', en: 'Tutti i percorsi gratuiti nella Valle del Sorsa: trekking 30min/1h/2h nei calanchi, vigneto Sangiovese, oliveto, cucina romagnola, orto bio, trattore, chiese di Tessello e LuogoRaro. Adatti a tutte le età.', de: 'Tutti i percorsi gratuiti nella Valle del Sorsa: trekking 30min/1h/2h nei calanchi, vigneto Sangiovese, oliveto, cucina romagnola, orto bio, trattore, chiese di Tessello e LuogoRaro. Adatti a tutte le età.', fr: 'Tutti i percorsi gratuiti nella Valle del Sorsa: trekking 30min/1h/2h nei calanchi, vigneto Sangiovese, oliveto, cucina romagnola, orto bio, trattore, chiese di Tessello e LuogoRaro. Adatti a tutte le età.' },
+    occasioni: { it: 'Giornate su misura nella Valle del Sorsa per ogni occasione: famiglia con bambini, coppia romantica, addio al celibato/nubilato, compleanno, team building aziendale. Tutto gratuito, di provvidenza.', en: 'Giornate su misura nella Valle del Sorsa per ogni occasione: famiglia con bambini, coppia romantica, addio al celibato/nubilato, compleanno, team building aziendale. Tutto gratuito, di provvidenza.', de: 'Giornate su misura nella Valle del Sorsa per ogni occasione: famiglia con bambini, coppia romantica, addio al celibato/nubilato, compleanno, team building aziendale. Tutto gratuito, di provvidenza.', fr: 'Giornate su misura nella Valle del Sorsa per ogni occasione: famiglia con bambini, coppia romantica, addio al celibato/nubilato, compleanno, team building aziendale. Tutto gratuito, di provvidenza.' },
+    missione: { it: 'Experience Romagna è un progetto gratuito di provvidenza di Peace and Good People ODV. Il ricavato sostiene la missione francescana a Juba, Sud Sudan, guidata da Frate Federico Gandolfi di Cesena.', en: 'Experience Romagna è un progetto gratuito di provvidenza di Peace and Good People ODV. Il ricavato sostiene la missione francescana a Juba, Sud Sudan, guidata da Frate Federico Gandolfi di Cesena.', de: 'Experience Romagna è un progetto gratuito di provvidenza di Peace and Good People ODV. Il ricavato sostiene la missione francescana a Juba, Sud Sudan, guidata da Frate Federico Gandolfi di Cesena.', fr: 'Experience Romagna è un progetto gratuito di provvidenza di Peace and Good People ODV. Il ricavato sostiene la missione francescana a Juba, Sud Sudan, guidata da Frate Federico Gandolfi di Cesena.' },
   }
 };
 
 function setLang(lang, page) {
+  // On a static single-language page (e.g. /en/percorsi.html), refuse to
+  // switch to a language that is not in the DOM: the language switcher
+  // navigates to the corresponding static page instead of calling setLang.
+  // Without this guard, applying a saved/browser language would hide the
+  // only language present and leave the page blank.
+  const present = pageLangsPresent();
+  if (present.size === 1 && !present.has(lang)) return;
+
   // Show/hide data-lang blocks
   document.querySelectorAll('[data-lang]').forEach(el => el.classList.remove('active'));
   document.querySelectorAll(`[data-lang="${lang}"]`).forEach(el => el.classList.add('active'));
@@ -91,6 +105,13 @@ function setLang(lang, page) {
     document.title = LANG_CONFIG.titles[pageKey][lang];
   }
 
+  // Meta description (per-page, per-language; falls back to Italian where no translation exists yet)
+  const pageKeyDesc = page || 'index';
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc && LANG_CONFIG.descriptions && LANG_CONFIG.descriptions[pageKeyDesc] && LANG_CONFIG.descriptions[pageKeyDesc][lang]) {
+    metaDesc.setAttribute('content', LANG_CONFIG.descriptions[pageKeyDesc][lang]);
+  }
+
   // HTML lang attribute
   document.documentElement.lang = lang;
 
@@ -98,10 +119,27 @@ function setLang(lang, page) {
   localStorage.setItem('er_lang', lang);
 }
 
+// Languages actually present in this page's DOM (data-lang attributes).
+// Root pages (index.html, ...) contain all 4; static pages in /en/, /de/,
+// /fr/ contain only their own language.
+function pageLangsPresent() {
+  const langs = new Set();
+  document.querySelectorAll('[data-lang]').forEach(el => langs.add(el.getAttribute('data-lang')));
+  return langs;
+}
+
 function initLang(page) {
+  const supported = ['it', 'en', 'de', 'fr'];
+  const present = pageLangsPresent();
+  // Static single-language page (e.g. /en/percorsi.html): the page's own
+  // language wins. A saved preference or the browser language must NOT be
+  // applied here, otherwise setLang would hide the only language in the DOM.
+  if (present.size === 1) {
+    const only = [...present][0];
+    if (supported.includes(only)) { setLang(only, page); return; }
+  }
   const saved = localStorage.getItem('er_lang');
   const browser = navigator.language.substring(0, 2).toLowerCase();
-  const supported = ['it', 'en', 'de', 'fr'];
   const lang = supported.includes(saved) ? saved
              : supported.includes(browser) ? browser
              : 'en';

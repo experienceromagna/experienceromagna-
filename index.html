@@ -13,10 +13,15 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.experienceromagna.com/">
 <meta property="og:image" content="https://www.experienceromagna.com/images/stellainbraccio2.jpeg">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Experience Romagna">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Experience Romagna – Esperienze Autentiche e Gratuite in Romagna">
+<meta name="twitter:description" content="Trekking, cucina, vigneto e orto biologico nella Valle del Sorsa. Gratuito. Progetto di Peace and Good People ODV.">
 <link rel="alternate" hreflang="it" href="https://www.experienceromagna.com/">
-<link rel="alternate" hreflang="en" href="https://www.experienceromagna.com/?lang=en">
-<link rel="alternate" hreflang="de" href="https://www.experienceromagna.com/?lang=de">
-<link rel="alternate" hreflang="fr" href="https://www.experienceromagna.com/?lang=fr">
+<link rel="alternate" hreflang="en" href="https://www.experienceromagna.com/en/">
+<link rel="alternate" hreflang="de" href="https://www.experienceromagna.com/de/">
+<link rel="alternate" hreflang="fr" href="https://www.experienceromagna.com/fr/">
 <link rel="alternate" hreflang="x-default" href="https://www.experienceromagna.com/">
 <script type="application/ld+json">
 {
@@ -30,9 +35,21 @@
   "isAccessibleForFree": true,
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "Via Razzolo 583",
     "addressLocality": "Cesena",
     "addressRegion": "Emilia-Romagna",
+    "postalCode": "47522",
     "addressCountry": "IT"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 44.09242,
+    "longitude": 12.14755
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": 0,
+    "priceCurrency": "EUR"
   },
   "image": "https://www.experienceromagna.com/images/stellainbraccio2.jpeg",
   "sameAs": [
@@ -159,10 +176,10 @@
 
 <!-- LANGUAGE BAR -->
 <div class="lang-bar">
-  <button onclick="setLang('it','index')" id="btn-it">🇮🇹 Italiano</button>
-  <button onclick="setLang('en','index')" id="btn-en">🇬🇧 English</button>
-  <button onclick="setLang('de','index')" id="btn-de">🇩🇪 Deutsch</button>
-  <button onclick="setLang('fr','index')" id="btn-fr">🇫🇷 Français</button>
+  <button onclick="window.location.href='index.html'" id="btn-it" class="active">🇮🇹 Italiano</button>
+  <button onclick="window.location.href='en/index.html'" id="btn-en">🇬🇧 English</button>
+  <button onclick="window.location.href='de/index.html'" id="btn-de">🇩🇪 Deutsch</button>
+  <button onclick="window.location.href='fr/index.html'" id="btn-fr">🇫🇷 Français</button>
 </div>
 
 <!-- NAV -->
@@ -220,7 +237,7 @@
       <span class="hero-badge-item">🍷 <span class="il active" data-li="it">Vigneto</span><span class="il" data-li="en">Vineyard</span><span class="il" data-li="de">Weinberg</span><span class="il" data-li="fr">Vignoble</span></span>
       <span class="hero-badge-item">🧑‍🍳 <span class="il active" data-li="it">Cucina</span><span class="il" data-li="en">Cooking</span><span class="il" data-li="de">Kochen</span><span class="il" data-li="fr">Cuisine</span></span>
       <span class="hero-badge-item">🌱 <span class="il active" data-li="it">Orto Bio</span><span class="il" data-li="en">Organic Garden</span><span class="il" data-li="de">Bio-Garten</span><span class="il" data-li="fr">Jardin Bio</span></span>
-      <span class="hero-badge-item">🐶 Happy & Stella</span>
+      <span class="hero-badge-item">🐶 Happy &amp; Stella</span>
     </div>
 
     <div>
@@ -550,9 +567,7 @@
       <div style="display:flex; flex-direction:column; gap:20px; justify-content:center;">
 
         <!-- WhatsApp Associazione -->
-        <a href="https://wa.me/393518821873" target="_blank" rel="noopener"
-          style="display:flex; align-items:center; gap:18px; background:#25d366; color:white; padding:24px 28px; border-radius:16px; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.35); transition:transform 0.2s;"
-          onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+        <a href="https://wa.me/393518821873" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:18px; background:#25d366; color:white; padding:24px 28px; border-radius:16px; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.35); transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
           <span style="font-size:2.4rem;">💬</span>
           <div>
             <div style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">
@@ -562,7 +577,7 @@
               <span data-lang="fr">Écris-nous sur WhatsApp</span>
             </div>
             <div style="font-size:0.9rem; opacity:0.9;">
-              +39 351 882 1873 &nbsp;·&nbsp;
+              +39 351 882 1873  · 
               <span data-lang="it" class="active">Rispondiamo entro poche ore</span>
               <span data-lang="en">We reply within a few hours</span>
               <span data-lang="de">Wir antworten innerhalb weniger Stunden</span>
@@ -572,9 +587,7 @@
         </a>
 
         <!-- WhatsApp personale -->
-        <a href="https://wa.me/393923555960" target="_blank" rel="noopener"
-          style="display:flex; align-items:center; gap:18px; background:#25d366; color:white; padding:24px 28px; border-radius:16px; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.25); transition:transform 0.2s;"
-          onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+        <a href="https://wa.me/393923555960" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:18px; background:#25d366; color:white; padding:24px 28px; border-radius:16px; text-decoration:none; box-shadow:0 4px 20px rgba(37,211,102,0.25); transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
           <span style="font-size:2.4rem;">💬</span>
           <div>
             <div style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">
@@ -588,9 +601,7 @@
         </a>
 
         <!-- Email -->
-        <a href="mailto:pgp.odv@gmail.com"
-          style="display:flex; align-items:center; gap:18px; background:white; color:var(--green-dark); padding:24px 28px; border-radius:16px; text-decoration:none; box-shadow:var(--shadow); border:2px solid var(--green-light); transition:transform 0.2s;"
-          onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
+        <a href="mailto:pgp.odv@gmail.com" style="display:flex; align-items:center; gap:18px; background:white; color:var(--green-dark); padding:24px 28px; border-radius:16px; text-decoration:none; box-shadow:var(--shadow); border:2px solid var(--green-light); transition:transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform='translateY(0)'">
           <span style="font-size:2.4rem;">✉️</span>
           <div>
             <div style="font-size:1.15rem; font-weight:700; margin-bottom:4px;">
@@ -638,7 +649,7 @@
     <span class="il" data-li="de">Ein kostenloses Projekt von</span>
     <span class="il" data-li="fr">Un projet gratuit de</span>
     <a href="missione.html"><strong>Peace and Good People ODV</strong></a>
-    &nbsp;©&nbsp;2025
+     © 2025
   </p>
   <p style="font-size:12px; margin-top:8px; opacity:0.55;">
     <span data-lang="it" class="active">Tutte le esperienze sono gratuite e di provvidenza. Le donazioni sostengono la missione francescana a Juba, Sud Sudan.</span>
