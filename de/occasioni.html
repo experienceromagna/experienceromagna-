@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-langs="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -49,6 +49,13 @@
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="../images/logo-round.svg">
+<link rel="preload" href="../fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Scelta della lingua prima della prima visualizzazione: evita lo spostamento dei testi quando lang.js applica la lingua del browser. Stessa logica di initLang() in lang.js. */
+(function(){var s=['it','en','de','fr'];var o=document.documentElement.getAttribute('data-langs');var g=o?o.split(' '):s;var l;if(g.length===1){l=g[0];}else{var v=null;try{v=localStorage.getItem('er_lang');}catch(e){}var b=(navigator.language||'en').substring(0,2).toLowerCase();l=s.indexOf(v)>-1?v:(s.indexOf(b)>-1?b:'en');}if(s.indexOf(l)>-1){document.documentElement.lang=l;}})();
+</script>
 <link rel="stylesheet" href="../style.css">
 <style>
 .page-hero {
@@ -86,7 +93,7 @@
 .occ-img img { width: 100%; height: 360px; object-fit: cover; display: block; }
 
 .occ-text .occ-number {
-  font-family: 'Playfair Display', serif;
+  font-family: 'Playfair Display', 'Playfair-fallback', serif;
   font-size: 5rem; color: var(--gold); opacity: 0.2;
   line-height: 1; margin-bottom: -20px;
 }
@@ -112,6 +119,9 @@
   .occ-inner { grid-template-columns: 1fr; direction: ltr !important; }
   .occ-inner.reverse { direction: ltr; }
   .occ-img img { height: 250px; }
+}
+@media (max-width: 768px) {
+  .page-hero-bg { background-image: url('../images/stellainbraccio2-800w.jpeg'); }
 }
 </style>
 </head>
@@ -163,7 +173,7 @@
   <div class="occ-inner">
     <div class="occ-img">
       <!-- FOTO: usa happy-stella.png o trekking-gruppo.png -->
-      <img src="../images/trekkingtramontocani3.jpeg" width="1200" height="1600" alt="Gita in famiglia Valle del Sorsa Cesena Romagna bambini" loading="lazy">
+      <img src="../images/trekkingtramontocani3.jpeg" width="900" height="1200" alt="Gita in famiglia Valle del Sorsa Cesena Romagna bambini" loading="lazy">
     </div>
     <div class="occ-text">
       <div class="occ-number">01</div>
@@ -202,7 +212,7 @@
   <div class="occ-inner reverse">
     <div class="occ-img">
       <!-- FOTO: usa selfie-colline.png -->
-      <img src="../images/stellainbraccio.jpeg" width="1200" height="1600" alt="Esperienza romantica coppia Valle del Sorsa Cesena Romagna" loading="lazy">
+      <img src="../images/stellainbraccio.jpeg" width="900" height="1200" alt="Esperienza romantica coppia Valle del Sorsa Cesena Romagna" loading="lazy">
     </div>
     <div class="occ-text">
       <div class="occ-number">02</div>
@@ -278,7 +288,7 @@
   <div class="occ-inner reverse">
     <div class="occ-img">
       <!-- FOTO: usa cucina.png o cappelletti.png -->
-      <img src="../images/ortoautunno1.jpeg" width="1200" height="1600" alt="Compleanno alternativo Valle del Sorsa Romagna cucina" loading="lazy">
+      <img src="../images/ortoautunno1.jpeg" width="900" height="1200" alt="Compleanno alternativo Valle del Sorsa Romagna cucina" loading="lazy">
     </div>
     <div class="occ-text">
       <div class="occ-number">04</div>

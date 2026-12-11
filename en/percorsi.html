@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-langs="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,7 +16,7 @@
 <meta property="og:title" content="Trails &amp; Activities in the Sorsa Valley | Experience Romagna">
 <meta property="og:description" content="Trekking, vigneto, cucina, orto e molto altro nella Valle del Sorsa. Gratuito, per tutte le età.">
 <meta property="og:url" content="https://www.experienceromagna.com/en/percorsi.html">
-<meta property="og:image" content="https://www.experienceromagna.com/images/trekking.png">
+<meta property="og:image" content="https://www.experienceromagna.com/images/trekking.jpeg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_US">
 <meta property="og:site_name" content="Experience Romagna">
@@ -172,6 +172,13 @@
 }
 </script>
 <link rel="icon" type="image/svg+xml" href="../images/logo-round.svg">
+<link rel="preload" href="../fonts/lato-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/lato-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/playfair-display-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+/* Scelta della lingua prima della prima visualizzazione: evita lo spostamento dei testi quando lang.js applica la lingua del browser. Stessa logica di initLang() in lang.js. */
+(function(){var s=['it','en','de','fr'];var o=document.documentElement.getAttribute('data-langs');var g=o?o.split(' '):s;var l;if(g.length===1){l=g[0];}else{var v=null;try{v=localStorage.getItem('er_lang');}catch(e){}var b=(navigator.language||'en').substring(0,2).toLowerCase();l=s.indexOf(v)>-1?v:(s.indexOf(b)>-1?b:'en');}if(s.indexOf(l)>-1){document.documentElement.lang=l;}})();
+</script>
 <link rel="stylesheet" href="../style.css">
 <style>
 .page-hero {
@@ -254,6 +261,9 @@
   .trail-card { grid-template-columns: 1fr; }
   .trail-card-img { height: 200px; }
 }
+@media (max-width: 768px) {
+  .page-hero-bg { background-image: url('../images/trekking_primavera-800w.jpeg'); }
+}
 </style>
 </head>
 <body>
@@ -319,7 +329,7 @@
       <!-- TRAIL 1 -->
       <div class="trail-card">
         <!-- FOTO: cambia 'trekking-gruppo.png' con la foto del percorso facile -->
-        <div class="trail-card-img"><img src="../images/trekking_estate.jpeg" width="1200" height="1600" alt="Passeggiata breve Valle del Sorsa Cesena adatta a tutti" loading="lazy"></div>
+        <div class="trail-card-img"><img src="../images/trekking_estate.jpeg" width="900" height="1200" alt="Passeggiata breve Valle del Sorsa Cesena adatta a tutti" loading="lazy"></div>
         <div class="trail-card-body">
           <span class="diff-badge diff-all">🌿 <span class="il active" data-li="en">For everyone</span></span>
           
